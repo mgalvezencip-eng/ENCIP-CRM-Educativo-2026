@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Educativo ENCIP - Instituto Universitario</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo i {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .logo h1 {
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        .advisor-info {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.1);
+            margin: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .advisor-info i {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .advisor-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .advisor-role {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-item {
+            margin: 8px 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-link i {
+            width: 35px;
+            font-size: 1.2em;
+            margin-right: 12px;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 300px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: var(--card-bg);
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .stat-card.success::before { background: var(--success); }
+        .stat-card.warning::before { background: var(--warning); }
+        .stat-card.danger::before { background: var(--danger); }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .stat-card.success .stat-icon { background: var(--success); }
+        .stat-card.warning .stat-icon { background: var(--warning); }
+        .stat-card.danger .stat-icon { background: var(--danger); }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.85em;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+            color: var(--text-color);
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: var(--secondary);
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .modal-title {
+            font-size: 1.6em;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--light);
+            color: var(--danger);
+        }
+
+        /* Program Cards */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .program-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 6px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .program-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .program-name i {
+            color: var(--accent);
+            font-size: 1.1em;
+        }
+
+        .program-info {
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .program-info i {
+            color: var(--accent);
+            width: 20px;
+            margin-top: 3px;
+        }
+
+        /* PRECIOS - Color Azul Marino */
+        .program-pricing {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            border: 2px solid #bae6fd;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .price-label {
+            font-weight: 600;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95em;
+        }
+
+        .price-label i {
+            color: var(--accent);
+        }
+
+        .price-value {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
+        }
+
+        .price-value.promo {
+            color: #dc2626;
+            animation: pulse 2s infinite;
+        }
+
+        .program-note {
+            margin-top: 12px;
+            padding: 12px;
+            background: #7c2d12;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: #fef3c7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--warning);
+            font-weight: 600;
+        }
+
+        /* Requisitos de Inscripción - Folder Colors */
+        .folder-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .folder-card {
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .folder-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .folder-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .folder-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .folder-card h3 i {
+            font-size: 1.3em;
+        }
+
+        .folder-card ul {
+            list-style: none;
+            padding: 0;
+            position: relative;
+        }
+
+        .folder-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .folder-card li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            font-size: 1.1em;
+        }
+
+        .folder-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        .folder-secundaria {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .folder-preparatoria {
+            background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+        }
+
+        .folder-bachillerato {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+        }
+
+        .folder-licenciatura {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+
+        .folder-diplomado {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .folder-curso {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+        }
+
+        /* Prospectos Styles */
+        .prospect-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .prospect-stat {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .prospect-stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .prospect-stat-label {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .theme-toggle {
+                right: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1em;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            z-index: 3000;
+            display: none;
+            animation: slideInRight 0.3s ease;
+            border-left: 5px solid var(--success);
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quick-action-btn {
+            padding: 20px;
+            border: 2px dashed var(--secondary);
+            background: var(--card-bg);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .quick-action-btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-style: solid;
+            transform: translateY(-3px);
+        }
+
+        .quick-action-btn i {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* View Modal */
+        .view-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .view-section h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .view-item {
+            padding: 8px;
+        }
+
+        .view-label {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .view-value {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        /* Action Buttons Container */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-banner i {
+            font-size: 2.5em;
+        }
+
+        .info-banner-text h3 {
+            margin-bottom: 5px;
+        }
+
+        .info-banner-text p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Prospect Link Badge */
+        .prospect-link-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+        <span>Modo Oscuro</span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>ENCIP</h1>
+            <span>Instituto Universitario</span>
+        </div>
+        
+        <div class="advisor-info">
+            <i class="fas fa-user-tie"></i>
+            <div class="advisor-name">Marco Galvez</div>
+            <div class="advisor-role">Asesor Educativo</div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link active" onclick="showSection('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('prospects')">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Prospectos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('students')">
+                    <i class="fas fa-users"></i>
+                    <span>Estudiantes</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('programs')">
+                    <i class="fas fa-book"></i>
+                    <span>Niveles Académicos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('enrollment')">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Inscripciones</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('requirements')">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Requisitos de Inscripción</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('payments')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Pagos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" onclick="showSection('reports')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reportes</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p style="color: var(--text-muted);">Sistema de Gestión Educativa ENCIP</p>
+            </div>
+            <div class="user-info">
+                <div style="text-align: right;">
+                    <div style="font-weight: 600;">Marco Galvez</div>
+                    <div style="font-size: 0.85em; color: var(--text-muted);">Asesor Educativo</div>
+                </div>
+                <div class="user-avatar">MG</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="info-banner">
+                <i class="fas fa-info-circle"></i>
+                <div class="info-banner-text">
+                    <h3>Bienvenido al CRM ENCIP</h3>
+                    <p>Sistema integrado: Prospectos → Estudiantes → Inscripciones → Pagos</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value" id="total-students">0</div>
+                    <div class="stat-label">Total Estudiantes</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-value" id="active-students">0</div>
+                    <div class="stat-label">Estudiantes Activos</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value" id="pending-prospects">0</div>
+                    <div class="stat-label">Prospectos Pendientes</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-value">$<span id="monthly-revenue">0</span></div>
+                    <div class="stat-label">Ingresos del Mes</div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Accesos Rápidos</h3>
+                </div>
+                <div class="quick-actions">
+                    <div class="quick-action-btn" onclick="openModal('prospectModal')">
+                        <i class="fas fa-user-plus"></i>
+                        <div>Nuevo Prospecto</div>
+                    </div>
+                    <div class="quick-action-btn" onclick="openModal('studentModal')">
+                        <i class="fas fa-user-plus"></i>
+                        <div>Nuevo Estudiante</div>
+                    </div>
+                    <div class="quick-action-btn" onclick="openModal('enrollmentModal')">
+                        <i class="fas fa-edit"></i>
+                        <div>Nueva Inscripción</div>
+                    </div>
+                    <div class="quick-action-btn" onclick="showSection('programs')">
+                        <i class="fas fa-book-open"></i>
+                        <div>Ver Programas</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Estudiantes Recientes</h3>
+                    <button class="btn btn-primary" onclick="showSection('students')">
+                        <i class="fas fa-arrow-right"></i> Ver Todos
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Programa</th>
+                                <th>Fecha Inscripción</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-students-table">
+                            <tr><td colspan="4" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay estudiantes registrados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prospects Section -->
+        <section id="prospects" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Gestión de Prospectos</h3>
+                    <button class="btn btn-primary" onclick="openModal('prospectModal')">
+                        <i class="fas fa-plus"></i> Nuevo Prospecto
+                    </button>
+                </div>
+
+                <div class="prospect-stats">
+                    <div class="prospect-stat">
+                        <div class="prospect-stat-value" id="total-prospects">0</div>
+                        <div class="prospect-stat-label">Total Prospectos</div>
+                    </div>
+                    <div class="prospect-stat">
+                        <div class="prospect-stat-value" id="converted-prospects">0</div>
+                        <div class="prospect-stat-label">Convertidos a Estudiantes</div>
+                    </div>
+                    <div class="prospect-stat">
+                        <div class="prospect-stat-value" id="pending-prospects-stat">0</div>
+                        <div class="prospect-stat-label">Pendientes</div>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="prospect-search" placeholder="Buscar prospecto por nombre o teléfono..." onkeyup="searchProspects()">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Medio</th>
+                                <th>Nivel Académico</th>
+                                <th>Notas</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prospects-table">
+                            <tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay prospectos registrados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Gestión de Estudiantes</h3>
+                    <button class="btn btn-primary" onclick="openModal('studentModal')">
+                        <i class="fas fa-plus"></i> Nuevo Estudiante
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="student-search" placeholder="Buscar estudiante por nombre, matrícula, teléfono o programa..." onkeyup="searchStudents()">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nombre Completo</th>
+                                <th>Teléfono</th>
+                                <th>Programa</th>
+                                <th>Origen</th>
+                                <th>Fecha Registro</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table">
+                            <tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay estudiantes registrados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Niveles Académicos</h3>
+                    <button class="btn btn-primary" onclick="openProgramModal()">
+                        <i class="fas fa-plus"></i> Agregar Programa
+                    </button>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('basic')">Básica</button>
+                    <button class="tab" onclick="showTab('media')">Media Superior</button>
+                    <button class="tab" onclick="showTab('diplomados')">Diplomados</button>
+                    <button class="tab" onclick="showTab('superior')">Licenciaturas</button>
+                    <button class="tab" onclick="showTab('cursos')">Cursos</button>
+                </div>
+
+                <div id="basic" class="tab-content active">
+                    <div class="program-grid" id="basic-programs"></div>
+                </div>
+
+                <div id="media" class="tab-content">
+                    <div class="program-grid" id="media-programs"></div>
+                </div>
+
+                <div id="diplomados" class="tab-content">
+                    <div class="program-grid" id="diplomados-programs"></div>
+                </div>
+
+                <div id="superior" class="tab-content">
+                    <div class="program-grid" id="superior-programs"></div>
+                </div>
+
+                <div id="cursos" class="tab-content">
+                    <div class="program-grid" id="cursos-programs"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enrollment Section -->
+        <section id="enrollment" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Proceso de Inscripción</h3>
+                    <button class="btn btn-primary" onclick="openModal('enrollmentModal')">
+                        <i class="fas fa-plus"></i> Nueva Inscripción
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Estudiante</th>
+                                <th>Programa</th>
+                                <th>Horario</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enrollment-table">
+                            <tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay inscripciones registradas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements Section -->
+        <section id="requirements" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Requisitos de Inscripción por Nivel Académico</h3>
+                </div>
+
+                <div class="folder-section">
+                    <div class="folder-card folder-primary">
+                        <h3><i class="fas fa-folder"></i> Primaria (Folder color AZUL)</h3>
+                        <ul>
+                            <li>Acta de nacimiento (Original y 2 copias legibles)</li>
+                            <li>CURP actualizada (1 copia a color y 2 en blanco y negro)</li>
+                            <li>INE (Alumno o tutor) (2 copias por ambos lados)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses, 2 copias)</li>
+                            <li>6 Fotografías tamaño infantil (Papel mate, blanco y negro)</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-secundaria">
+                        <h3><i class="fas fa-folder"></i> Secundaria (Folder color VERDE)</h3>
+                        <ul>
+                            <li>Acta de nacimiento (Original y 2 copias legibles)</li>
+                            <li>Certificado de primaria (Original y 2 copias por ambos lados)</li>
+                            <li>CURP actualizada (1 copia a color y 2 en blanco y negro)</li>
+                            <li>INE (Alumno o tutor) (2 copias por ambos lados)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses, 2 copias)</li>
+                            <li>6 Fotografías tamaño infantil (Papel mate, blanco y negro)</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-preparatoria">
+                        <h3><i class="fas fa-folder"></i> Preparatoria (Folder color ROSA)</h3>
+                        <ul>
+                            <li>Acta de nacimiento (Original y 2 copias legibles)</li>
+                            <li>Certificado de secundaria (Original y 2 copias por ambos lados)</li>
+                            <li>CURP actualizada (1 copia a color y 2 en blanco y negro)</li>
+                            <li>INE (Alumno o tutor) (2 copias por ambos lados)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses, 2 copias)</li>
+                            <li>6 Fotografías tamaño infantil (Papel mate, blanco y negro)</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-bachillerato">
+                        <h3><i class="fas fa-folder"></i> Bachillerato (Folder color MORADO)</h3>
+                        <ul>
+                            <li>Acta de nacimiento (Original y 4 copias por ambos lados)</li>
+                            <li>Certificado de secundaria (Original y 4 copias por ambos lados)</li>
+                            <li>CURP actualizada (1 copia a color y 4 en blanco y negro)</li>
+                            <li>INE (4 copias por ambos lados)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses, 4 copias)</li>
+                            <li>8 Fotografías tamaño infantil (Papel mate, blanco y negro)</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-licenciatura">
+                        <h3><i class="fas fa-folder"></i> Licenciatura (Folder color AMARILLO)</h3>
+                        <ul>
+                            <li>Acta de nacimiento (Original y copias)</li>
+                            <li>Certificado de preparatoria/bachillerato (Original y copias)</li>
+                            <li>CURP actualizada</li>
+                            <li>INE (Alumno) (Original y copias)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses)</li>
+                            <li>Fotografías tamaño infantil</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-diplomado">
+                        <h3><i class="fas fa-folder"></i> Diplomados (Folder color ROJO)</h3>
+                        <ul>
+                            <li>Acta de nacimiento</li>
+                            <li>Comprobante de estudios</li>
+                            <li>CURP actualizada</li>
+                            <li>INE (Alumno o tutor)</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses)</li>
+                            <li>Fotografías</li>
+                        </ul>
+                    </div>
+
+                    <div class="folder-card folder-curso">
+                        <h3><i class="fas fa-folder"></i> Cursos (Folder color TURQUESA)</h3>
+                        <ul>
+                            <li>Identificación oficial (INE)</li>
+                            <li>CURP</li>
+                            <li>Comprobante de domicilio (No mayor a 3 meses)</li>
+                            <li>Fotografías</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payments Section -->
+        <section id="payments" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Gestión de Pagos</h3>
+                    <button class="btn btn-primary" onclick="openModal('paymentModal')">
+                        <i class="fas fa-plus"></i> Registrar Pago
+                    </button>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card success">
+                        <div class="stat-value">$<span id="total-collected">0</span></div>
+                        <div class="stat-label">Total Recaudado</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value">$<span id="pending-amount">0</span></div>
+                        <div class="stat-label">Pendiente por Cobrar</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Estudiante</th>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Método</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-table">
+                            <tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay pagos registrados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section" style="display: none;">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3 class="card-title">Reportes y Estadísticas</h3>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="report-total-programs">0</div>
+                        <div class="stat-label">Total Programas</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-value" id="report-enrollment-rate">0%</div>
+                        <div class="stat-label">Tasa de Inscripción</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value" id="report-conversion-rate">0%</div>
+                        <div class="stat-label">Tasa de Conversión</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">
+                        <i class="fas fa-download"></i> Generar Reportes
+                    </h3>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="generateReport('students')">
+                            <i class="fas fa-file-pdf"></i> Reporte de Estudiantes
+                        </button>
+                        <button class="btn btn-success" onclick="generateReport('payments')">
+                            <i class="fas fa-file-excel"></i> Reporte de Pagos
+                        </button>
+                        <button class="btn btn-warning" onclick="generateReport('enrollment')">
+                            <i class="fas fa-file-alt"></i> Reporte de Inscripciones
+                        </button>
+                        <button class="btn btn-info" onclick="generateReport('prospects')">
+                            <i class="fas fa-file-alt"></i> Reporte de Prospectos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Program Modal -->
+    <div class="modal" id="programModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="programModalTitle">
+                    <i class="fas fa-plus"></i> Agregar Programa
+                </h3>
+                <button class="close-modal" onclick="closeModal('programModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="programForm" onsubmit="saveProgram(event)">
+                <input type="hidden" id="programId" name="id">
+                <input type="hidden" id="programCategory" name="category">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Categoría *</label>
+                        <select class="form-control" id="programCategorySelect" onchange="updateProgramCategory()" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="basic">Básica</option>
+                            <option value="media">Media Superior</option>
+                            <option value="diplomados">Diplomados</option>
+                            <option value="superior">Licenciaturas</option>
+                            <option value="cursos">Cursos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre del Programa *</label>
+                        <input type="text" class="form-control" id="programName" required placeholder="Nombre del programa">
+                    </div>
+                    <div class="form-group">
+                        <label>Duración</label>
+                        <input type="text" class="form-control" id="programDuration" placeholder="Ej: 6 meses">
+                    </div>
+                    <div class="form-group">
+                        <label>Horario</label>
+                        <textarea class="form-control" id="programSchedule" rows="3" placeholder="Descripción del horario"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Inscripción</label>
+                        <input type="text" class="form-control" id="programEnrollment" placeholder="Ej: $500">
+                    </div>
+                    <div class="form-group">
+                        <label>Colegiatura</label>
+                        <input type="text" class="form-control" id="programTuition" placeholder="Ej: $210 semanal">
+                    </div>
+                    <div class="form-group">
+                        <label>Certificado</label>
+                        <input type="text" class="form-control" id="programCertificate" placeholder="Ej: Gratis">
+                    </div>
+                    <div class="form-group">
+                        <label>Notas</label>
+                        <textarea class="form-control" id="programNote" rows="2" placeholder="Notas adicionales"></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                    <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('programModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Programa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Prospect Modal -->
+    <div class="modal" id="prospectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="prospectModalTitle">
+                    <i class="fas fa-user-plus"></i> Registrar Nuevo Prospecto
+                </h3>
+                <button class="close-modal" onclick="closeModal('prospectModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="prospectForm" onsubmit="saveProspect(event)">
+                <input type="hidden" id="prospectId" name="id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Fecha de Contacto *</label>
+                        <input type="date" class="form-control" name="fecha" id="prospectFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Medio de Contacto *</label>
+                        <select class="form-control" name="medio" id="prospectMedio" required>
+                            <option value="">Seleccionar medio</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Teléfono">Teléfono</option>
+                            <option value="Referido">Referido</option>
+                            <option value="Módulo">Módulo</option>
+                            <option value="Volante">Volante</option>
+                            <option value="Pasar frente al edificio">Pasar frente al edificio</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre Completo *</label>
+                        <input type="text" class="form-control" name="nombre" id="prospectNombre" required placeholder="Nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono *</label>
+                        <input type="tel" class="form-control" name="telefono" id="prospectTelefono" required placeholder="55 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" id="prospectEmail" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel(es) Académico(s) de Interés *</label>
+                        <select class="form-control" name="nivelAcademico" id="prospectNivel" required>
+                            <option value="">Seleccionar nivel académico</option>
+                            <optgroup label="=== BÁSICA ===">
+                                <option value="Primaria Abierta">Primaria Abierta</option>
+                                <option value="Secundaria Abierta">Secundaria Abierta</option>
+                            </optgroup>
+                            <optgroup label="=== MEDIA SUPERIOR ===">
+                                <option value="Preparatoria Abierta Plan 22">Preparatoria Abierta Plan 22</option>
+                                <option value="Bachillerato 4 meses">Bachillerato 4 meses</option>
+                                <option value="Bachillerato 12 meses">Bachillerato 12 meses</option>
+                                <option value="Bachillerato 18 meses">Bachillerato 18 meses</option>
+                                <option value="Bachillerato 24 meses">Bachillerato 24 meses</option>
+                                <option value="Preparatoria en 1 Solo Examen">Preparatoria en 1 Solo Examen</option>
+                            </optgroup>
+                            <optgroup label="=== DIPLOMADOS ===">
+                                <option value="Diplomado en Inglés">Diplomado en Inglés</option>
+                                <option value="Diplomado en Informática">Diplomado en Informática</option>
+                            </optgroup>
+                            <optgroup label="=== LICENCIATURAS ===">
+                                <option value="Licenciatura en Enfermería">Licenciatura en Enfermería (3 años)</option>
+                                <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía (3 años)</option>
+                                <option value="Licenciatura en Psicología">Licenciatura en Psicología (4 años)</option>
+                                <option value="Licenciatura en Administración de Empresas">Licenciatura en Administración de Empresas (3 años)</option>
+                                <option value="Licenciatura en Contaduría">Licenciatura en Contaduría (3 años)</option>
+                                <option value="Licenciatura en Criminología">Licenciatura en Criminología (3 años)</option>
+                                <option value="Licenciatura en Derecho">Licenciatura en Derecho (4 años)</option>
+                                <option value="Ingeniería Industrial">Ingeniería Industrial (3 años)</option>
+                                <option value="Ingeniería en Sistemas Computacionales">Ingeniería en Sistemas Computacionales (3 años)</option>
+                            </optgroup>
+                            <optgroup label="=== CURSOS ===">
+                                <option value="Cursos">Cursos</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado *</label>
+                        <select class="form-control" name="estado" id="prospectEstado" required onchange="checkProspectStatus()">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Contactado">Contactado</option>
+                            <option value="Interesado">Interesado</option>
+                            <option value="Inscrito">Inscrito</option>
+                            <option value="No interesado">No interesado</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Notas</label>
+                        <textarea class="form-control" name="notas" id="prospectNotas" rows="3" placeholder="Información adicional del prospecto..."></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                    <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('prospectModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Prospecto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="studentModalTitle">
+                    <i class="fas fa-user-plus"></i> Registrar Nuevo Estudiante
+                </h3>
+                <button class="close-modal" onclick="closeModal('studentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="studentForm" onsubmit="saveStudent(event)">
+                <input type="hidden" id="studentId" name="id">
+                <input type="hidden" id="prospectIdRef" name="prospectId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre del Alumno *</label>
+                        <input type="text" class="form-control" name="nombre" id="studentNombre" required placeholder="Nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Edad *</label>
+                        <input type="number" class="form-control" name="edad" id="studentEdad" required min="5" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono del Alumno *</label>
+                        <input type="tel" class="form-control" name="telefono" id="studentTelefono" required placeholder="55 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono del Padre o Tutor *</label>
+                        <input type="tel" class="form-control" name="telefonoTutor" id="studentTelefonoTutor" required placeholder="55 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" id="studentEmail" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Programa Académico *</label>
+                        <select class="form-control" name="programa" id="studentPrograma" required>
+                            <option value="">Seleccionar programa</option>
+                            <optgroup label="=== BÁSICA ===">
+                                <option value="Primaria Abierta">Primaria Abierta</option>
+                                <option value="Secundaria Abierta">Secundaria Abierta</option>
+                            </optgroup>
+                            <optgroup label="=== MEDIA SUPERIOR ===">
+                                <option value="Preparatoria Abierta Plan 22">Preparatoria Abierta Plan 22</option>
+                                <option value="Bachillerato 4 meses">Bachillerato 4 meses</option>
+                                <option value="Bachillerato 12 meses">Bachillerato 12 meses</option>
+                                <option value="Bachillerato 18 meses">Bachillerato 18 meses</option>
+                                <option value="Bachillerato 24 meses">Bachillerato 24 meses</option>
+                                <option value="Preparatoria en 1 Solo Examen">Preparatoria en 1 Solo Examen</option>
+                            </optgroup>
+                            <optgroup label="=== DIPLOMADOS ===">
+                                <option value="Diplomado en Inglés">Diplomado en Inglés</option>
+                                <option value="Diplomado en Informática">Diplomado en Informática</option>
+                            </optgroup>
+                            <optgroup label="=== LICENCIATURAS ===">
+                                <option value="Licenciatura en Enfermería">Licenciatura en Enfermería</option>
+                                <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía</option>
+                                <option value="Licenciatura en Psicología">Licenciatura en Psicología</option>
+                                <option value="Licenciatura en Administración de Empresas">Licenciatura en Administración de Empresas</option>
+                                <option value="Licenciatura en Contaduría">Licenciatura en Contaduría</option>
+                                <option value="Licenciatura en Criminología">Licenciatura en Criminología</option>
+                                <option value="Licenciatura en Derecho">Licenciatura en Derecho</option>
+                                <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                                <option value="Ingeniería en Sistemas Computacionales">Ingeniería en Sistemas Computacionales</option>
+                            </optgroup>
+                            <optgroup label="=== CURSOS ===">
+                                <option value="Cursos">Cursos</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección *</label>
+                        <input type="text" class="form-control" name="direccion" id="studentDireccion" required placeholder="Dirección completa">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Nacimiento *</label>
+                        <input type="date" class="form-control" name="fechaNacimiento" id="studentFechaNacimiento" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre del Padre o Tutor</label>
+                        <input type="text" class="form-control" name="tutor" id="studentTutor" placeholder="Nombre del tutor">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado *</label>
+                        <select class="form-control" name="estado" id="studentEstado" required>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Pendiente">Pendiente</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Notas</label>
+                        <textarea class="form-control" name="notas" id="studentNotas" rows="3" placeholder="Información adicional del estudiante..."></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                    <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('studentModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Estudiante
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div class="modal" id="viewStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-user"></i> Información del Estudiante
+                </h3>
+                <button class="close-modal" onclick="closeModal('viewStudentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="viewStudentContent">
+            </div>
+            <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('viewStudentModal')">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="enrollmentModalTitle">
+                    <i class="fas fa-user-plus"></i> Nueva Inscripción
+                </h3>
+                <button class="close-modal" onclick="closeModal('enrollmentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="enrollmentForm" onsubmit="saveEnrollment(event)">
+                <input type="hidden" id="enrollmentId" name="id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Estudiante *</label>
+                        <select class="form-control" name="studentId" id="enrollmentStudent" required onchange="updateEnrollmentSchedules()">
+                            <option value="">Seleccionar estudiante</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Programa *</label>
+                        <select class="form-control" name="program" id="enrollmentProgram" required onchange="updateEnrollmentSchedules()">
+                            <option value="">Seleccionar programa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Horario *</label>
+                        <select class="form-control" name="horario" id="enrollmentHorario" required>
+                            <option value="">Seleccione un programa primero</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado *</label>
+                        <select class="form-control" name="estado" id="enrollmentEstado" required>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Completado">Completado</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                    <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('enrollmentModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar Inscripción
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="paymentModalTitle">
+                    <i class="fas fa-money-bill-wave"></i> Registrar Pago
+                </h3>
+                <button class="close-modal" onclick="closeModal('paymentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="paymentForm" onsubmit="savePayment(event)">
+                <input type="hidden" id="paymentId" name="id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Estudiante *</label>
+                        <select class="form-control" name="studentId" id="paymentStudent" required>
+                            <option value="">Seleccionar estudiante</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Concepto *</label>
+                        <select class="form-control" name="concepto" id="paymentConcepto" required>
+                            <option value="">Seleccionar concepto</option>
+                            <option value="Inscripción">Inscripción</option>
+                            <option value="Colegiatura">Colegiatura</option>
+                            <option value="Reinscripción">Reinscripción</option>
+                            <option value="Certificado">Certificado</option>
+                            <option value="Libro">Libro</option>
+                            <option value="Examen">Examen</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monto *</label>
+                        <input type="number" class="form-control" name="monto" id="paymentMonto" required min="1" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Método de Pago *</label>
+                        <select class="form-control" name="metodo" id="paymentMetodo" required>
+                            <option value="">Seleccionar método</option>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Depósito">Depósito</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Pago *</label>
+                        <input type="date" class="form-control" name="fecha" id="paymentFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado *</label>
+                        <select class="form-control" name="estado" id="paymentEstado" required>
+                            <option value="Completado">Completado</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: flex-end;">
+                    <button type="button" class="btn" style="background: #e2e8f0;" onclick="closeModal('paymentModal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> Guardar Pago
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-check-circle" style="font-size: 2em; color: var(--success);"></i>
+            <div>
+                <div style="font-weight: 600;">¡Operación Exitosa!</div>
+                <div style="font-size: 0.9em; color: var(--text-muted);" id="notification-message">Los datos se guardaron correctamente</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let students = JSON.parse(localStorage.getItem('encip_students')) || [];
+        let enrollments = JSON.parse(localStorage.getItem('encip_enrollments')) || [];
+        let payments = JSON.parse(localStorage.getItem('encip_payments')) || [];
+        let prospects = JSON.parse(localStorage.getItem('encip_prospects')) || [];
+        let programs = JSON.parse(localStorage.getItem('encip_programs')) || null;
+
+        // Programs Data
+        const defaultPrograms = {
+            basic: [
+                {
+                    id: 1,
+                    name: "Primaria Abierta",
+                    duration: "6 meses (Depende Rendimiento Académico)",
+                    schedule: "Ejecutivo (1 día/semana): Viernes 9:00am - 13:00pm / Sábados 9:00am - 13:00pm",
+                    enrollment: "$500",
+                    tuition: "$210 semanal",
+                    certificate: "Gratis",
+                    icon: "fa-school"
+                },
+                {
+                    id: 2,
+                    name: "Secundaria Abierta",
+                    duration: "4 meses (Depende Rendimiento Académico)",
+                    schedule: "Ejecutivo (1 día/semana): Viernes 9:00am - 13:00pm / Sábados 9:00am - 13:00pm\nOnline (2 días/semana): Martes y Jueves 18:00pm - 20:00pm",
+                    enrollment: "$500",
+                    tuition: "$210 semanal",
+                    certificate: "Gratis",
+                    icon: "fa-book-reader"
+                }
+            ],
+            media: [
+                {
+                    id: 3,
+                    name: "Preparatoria Abierta Plan 22",
+                    duration: "1 año 6 meses",
+                    schedule: "Escolarizado: Lunes a Viernes 8:30am - 10:30am",
+                    enrollment: "$500",
+                    tuition: "$250 semanal",
+                    exams: "$101 c/materia (22 materias)",
+                    books: "Gratis (Digital)",
+                    certificate: "Gratis",
+                    convenio: "P04082-490",
+                    icon: "fa-graduation-cap"
+                },
+                {
+                    id: 4,
+                    name: "Bachillerato 4 meses",
+                    duration: "4 meses",
+                    schedule: "Ejecutivo (1 día/semana): Jueves 16:00pm - 19:00pm / Viernes 9:00am - 12:00pm / Sábados 8:00am - 11:00am / Domingos 9:00am - 12:00pm\nOnline: Domingos 20:00pm - 21:00pm",
+                    enrollment: "$1,500",
+                    tuition: "$500 semanal",
+                    certificate: "$2,200",
+                    note: "Certificado de secundaria debe tener 2 años de antigüedad",
+                    icon: "fa-certificate"
+                },
+                {
+                    id: 5,
+                    name: "Bachillerato 12 meses",
+                    duration: "12 meses",
+                    schedule: "Semiescolarizado (3 días/semana): Lun, Mié, Vie (3 horarios: 8:30-10:00, 9:30-11:00, 10:30-12:00)\nEjecutivo (1 día/semana): Jueves 16:00-19:00 / Viernes 9:00-12:00 / Sábados 8:00-11:00 / Domingos 9:00-12:00\nOnline: Domingos 20:00-21:00",
+                    enrollment: "$1,500",
+                    tuition: "$380 semanal",
+                    book: "$450",
+                    certificate: "$2,200",
+                    workshops: "Viernes: Inglés, Francés, Derecho, Psicología, Administración, Marketing Digital",
+                    icon: "fa-award"
+                },
+                {
+                    id: 6,
+                    name: "Bachillerato 18 meses",
+                    duration: "18 meses",
+                    schedule: "Semiescolarizado (3 días/semana): Lun, Mié, Vie (3 horarios: 8:30-10:00, 9:30-11:00, 10:30-12:00)\nEjecutivo (1 día/semana): Jueves 16:00-19:00 / Viernes 9:00-12:00 / Sábados 8:00-11:00 / Domingos 9:00-12:00\nOnline: Domingos 20:00-21:00",
+                    enrollment: "$1,500",
+                    tuition: "$280 semanal",
+                    book: "$450",
+                    certificate: "$2,200",
+                    icon: "fa-award"
+                },
+                {
+                    id: 7,
+                    name: "Bachillerato 24 meses",
+                    duration: "24 meses",
+                    schedule: "Semiescolarizado (3 días/semana): Lun, Mié, Vie (3 horarios: 8:30-10:00, 9:30-11:00, 10:30-12:00)\nEjecutivo (1 día/semana): Jueves 16:00-19:00 / Viernes 9:00-12:00 / Sábados 8:00-11:00 / Domingos 9:00am-12:00pm\nOnline: Domingos 20:00-21:00",
+                    enrollment: "$1,500",
+                    tuition: "$230 semanal",
+                    book: "$450",
+                    certificate: "$2,200",
+                    specialty: "Carrera Técnica: Administración, Diseño Gráfico",
+                    icon: "fa-award"
+                },
+                {
+                    id: 8,
+                    name: "Preparatoria en 1 Solo Examen",
+                    duration: "Aplicación cada 4 meses",
+                    cost: "$12,000",
+                    includes: "Gestoría, Examen, Guía de estudio, Certificado",
+                    note: "Si no pasa, puede repetir sin costo extra. Certificado de secundaria debe tener 2 años de antigüedad",
+                    icon: "fa-file-signature"
+                }
+            ],
+            diplomados: [
+                {
+                    id: 9,
+                    name: "Diplomado en Idioma Inglés",
+                    duration: "2 años (4 semestres)",
+                    levels: "A1: Básico Inicial, A2: Básico Superior, B1: Preintermedio, B2: Intermedio",
+                    schedule: "Semiescolarizado (3 días/semana): Lun, Mié, Vie 16:00pm - 18:00pm\nEjecutivo (1 día/semana): Sábados 9:00am - 12:00pm / 13:00 - 16:00\nOnline (2 días/semana): Martes y Jueves 19:00pm - 21:00pm",
+                    enrollment: "$500",
+                    tuition: "A1, A2: $230 semanal | B1: $380 semanal | B2: $430 semanal",
+                    books: "$625 c/libro (4 libros en total)",
+                    certificate: "Diploma SEP + Certificación TOEIC",
+                    rvoe: "17FT362",
+                    icon: "fa-language"
+                },
+                {
+                    id: 10,
+                    name: "Diplomado en Informática",
+                    duration: "1 año",
+                    schedule: "Semiescolarizado (3 días/semana): Martes, Miércoles, Jueves 16:00pm - 18:00pm\nEjecutivo (1 día/semana): Sábados 9:00am - 12:00pm / Domingos 11:00am - 14:00pm",
+                    enrollment: "$500",
+                    tuition: "$230 semanal",
+                    certificate: "Diploma SEP",
+                    rvoe: "T1FT555",
+                    icon: "fa-laptop"
+                }
+            ],
+            superior: [
+                {
+                    id: 11,
+                    name: "Licenciatura en Enfermería",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Sábados 8:00am - 13:00pm / Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$2,500",
+                    tuition: "$2,100 mensual",
+                    reEnrollment: "$1,800 cuatrimestral",
+                    icon: "fa-user-nurse"
+                },
+                {
+                    id: 12,
+                    name: "Licenciatura en Pedagogía",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-chalkboard-teacher"
+                },
+                {
+                    id: 13,
+                    name: "Licenciatura en Psicología",
+                    duration: "4 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-brain"
+                },
+                {
+                    id: 14,
+                    name: "Licenciatura en Administración de Empresas",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Sábados 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-briefcase"
+                },
+                {
+                    id: 15,
+                    name: "Licenciatura en Contaduría",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Sábados 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-calculator"
+                },
+                {
+                    id: 16,
+                    name: "Licenciatura en Criminología",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-user-secret"
+                },
+                {
+                    id: 17,
+                    name: "Licenciatura en Derecho",
+                    duration: "4 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$1,000 único",
+                    tuition: "$1,900 mensual - PROMOCIÓN: $999 primer año",
+                    reEnrollment: "$0 cuatrimestral",
+                    icon: "fa-balance-scale"
+                },
+                {
+                    id: 18,
+                    name: "Ingeniería Industrial",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$2,500",
+                    tuition: "$2,100 mensual",
+                    reEnrollment: "$1,800 cuatrimestral",
+                    icon: "fa-industry"
+                },
+                {
+                    id: 19,
+                    name: "Ingeniería en Sistemas Computacionales",
+                    duration: "3 años",
+                    schedule: "Ejecutivo: Domingos 8:00am - 13:00pm\nOnline: Sin horario específico",
+                    enrollment: "$2,500",
+                    tuition: "$2,100 mensual",
+                    reEnrollment: "$1,800 cuatrimestral",
+                    icon: "fa-laptop-code"
+                }
+            ],
+            cursos: []
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!programs) {
+                programs = defaultPrograms;
+                localStorage.setItem('encip_programs', JSON.stringify(programs));
+            }
+            loadPrograms();
+            updateDashboard();
+            updateProspectStats();
+            populateSelects();
+            renderAllTables();
+            
+            const today = new Date().toISOString().split('T')[0];
+            const paymentDateInput = document.getElementById('paymentFecha');
+            const prospectFechaInput = document.getElementById('prospectFecha');
+            if (paymentDateInput) paymentDateInput.value = today;
+            if (prospectFechaInput) prospectFechaInput.value = today;
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const toggle = document.querySelector('.theme-toggle');
+            
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                toggle.innerHTML = '<i class="fas fa-moon"></i><span>Modo Oscuro</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                toggle.innerHTML = '<i class="fas fa-sun"></i><span>Modo Claro</span>';
+            }
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            document.getElementById(sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.closest('.nav-link').classList.add('active');
+            
+            const titles = {
+                'dashboard': 'Dashboard',
+                'prospects': 'Gestión de Prospectos',
+                'students': 'Gestión de Estudiantes',
+                'programs': 'Niveles Académicos',
+                'enrollment': 'Inscripciones',
+                'requirements': 'Requisitos de Inscripción',
+                'payments': 'Gestión de Pagos',
+                'reports': 'Reportes'
+            };
+            document.getElementById('page-title').textContent = titles[sectionId];
+            
+            if (sectionId === 'dashboard') updateDashboard();
+            if (sectionId === 'reports') updateReports();
+            if (sectionId === 'prospects') updateProspectStats();
+        }
+
+        // Tabs
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Load Programs
+        function loadPrograms() {
+            const basicContainer = document.getElementById('basic-programs');
+            basicContainer.innerHTML = programs.basic.map(p => createProgramCard(p, 'basic')).join('');
+            
+            const mediaContainer = document.getElementById('media-programs');
+            mediaContainer.innerHTML = programs.media.map(p => createProgramCard(p, 'media')).join('');
+            
+            const superiorContainer = document.getElementById('superior-programs');
+            superiorContainer.innerHTML = programs.superior.map(p => createProgramCard(p, 'superior')).join('');
+            
+            const diplomadosContainer = document.getElementById('diplomados-programs');
+            diplomadosContainer.innerHTML = programs.diplomados.map(p => createProgramCard(p, 'diplomados')).join('');
+            
+            const cursosContainer = document.getElementById('cursos-programs');
+            cursosContainer.innerHTML = programs.cursos.map(p => createProgramCard(p, 'cursos')).join('');
+        }
+
+        function createProgramCard(program, category) {
+            let details = '';
+            if (program.duration) details += `<div class="program-info"><i class="fas fa-calendar"></i> <strong>Duración:</strong> ${program.duration}</div>`;
+            if (program.schedule) details += `<div class="program-info"><i class="fas fa-clock"></i> <strong>Horario:</strong><br>${program.schedule.replace(/\n/g, '<br>')}</div>`;
+            if (program.levels) details += `<div class="program-info"><i class="fas fa-layer-group"></i> <strong>Niveles:</strong> ${program.levels}</div>`;
+            
+            let pricingHtml = '<div class="program-pricing">';
+            if (program.enrollment) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-dollar-sign"></i> Inscripción:</span><span class="price-value">${program.enrollment}</span></div>`;
+            if (program.tuition) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-money-bill"></i> Colegiatura:</span><span class="price-value">${program.tuition}</span></div>`;
+            if (program.book) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-book"></i> Material de Apoyo:</span><span class="price-value">${program.book}</span></div>`;
+            if (program.books) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-books"></i> Libros:</span><span class="price-value">${program.books}</span></div>`;
+            if (program.certificate) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-certificate"></i> Certificado:</span><span class="price-value">${program.certificate}</span></div>`;
+            if (program.reEnrollment) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-redo"></i> Reinscripción:</span><span class="price-value">${program.reEnrollment}</span></div>`;
+            if (program.exams) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-file-alt"></i> Exámenes:</span><span class="price-value">${program.exams}</span></div>`;
+            if (program.cost) pricingHtml += `<div class="price-item"><span class="price-label"><i class="fas fa-tag"></i> Costo Total:</span><span class="price-value promo">${program.cost}</span></div>`;
+            pricingHtml += '</div>';
+            
+            if (program.workshops) details += `<div class="program-info"><i class="fas fa-chalkboard"></i> <strong>Talleres:</strong> ${program.workshops}</div>`;
+            if (program.specialty) details += `<div class="program-info"><i class="fas fa-graduation-cap"></i> <strong>Especialidad:</strong> ${program.specialty}</div>`;
+            if (program.convenio) details += `<div class="program-info"><i class="fas fa-handshake"></i> <strong>Convenio:</strong> ${program.convenio}</div>`;
+            if (program.rvoe) details += `<div class="program-info"><i class="fas fa-check-circle"></i> <strong>RVOE:</strong> ${program.rvoe}</div>`;
+            if (program.includes) details += `<div class="program-info"><i class="fas fa-box"></i> <strong>Incluye:</strong> ${program.includes}</div>`;
+            
+            let noteHtml = '';
+            if (program.note) {
+                noteHtml = `<div class="program-note"><i class="fas fa-exclamation-triangle"></i> ${program.note}</div>`;
+            }
+            
+            return `
+                <div class="program-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div class="program-name">
+                            <i class="fas ${program.icon}"></i>
+                            ${program.name}
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-info btn-sm" onclick="editProgram('${category}', ${program.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProgram('${category}', ${program.id})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    ${details}
+                    ${pricingHtml}
+                    ${noteHtml}
+                </div>
+            `;
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            if (modalId === 'enrollmentModal' || modalId === 'paymentModal') {
+                populateSelects();
+            }
+            if (modalId === 'studentModal') {
+                document.getElementById('studentForm').reset();
+                document.getElementById('studentId').value = '';
+                document.getElementById('prospectIdRef').value = '';
+                document.getElementById('studentModalTitle').innerHTML = '<i class="fas fa-user-plus"></i> Registrar Nuevo Estudiante';
+            }
+            if (modalId === 'prospectModal') {
+                document.getElementById('prospectForm').reset();
+                document.getElementById('prospectId').value = '';
+                document.getElementById('prospectModalTitle').innerHTML = '<i class="fas fa-user-plus"></i> Registrar Nuevo Prospecto';
+                document.getElementById('prospectFecha').value = new Date().toISOString().split('T')[0];
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Check Prospect Status
+        function checkProspectStatus() {
+            const estado = document.getElementById('prospectEstado').value;
+            if (estado === 'Inscrito') {
+                showNotification('Al guardar como "Inscrito", podrá convertir este prospecto a estudiante con todos sus datos');
+            }
+        }
+
+        // Program Modal Functions
+        function openProgramModal() {
+            document.getElementById('programForm').reset();
+            document.getElementById('programId').value = '';
+            document.getElementById('programCategory').value = '';
+            document.getElementById('programCategorySelect').value = '';
+            document.getElementById('programModalTitle').innerHTML = '<i class="fas fa-plus"></i> Agregar Programa';
+            document.getElementById('programModal').classList.add('active');
+        }
+
+        function updateProgramCategory() {
+            document.getElementById('programCategory').value = document.getElementById('programCategorySelect').value;
+        }
+
+        function saveProgram(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const programId = formData.get('id');
+            const category = formData.get('category');
+            
+            const programData = {
+                name: document.getElementById('programName').value,
+                duration: document.getElementById('programDuration').value,
+                schedule: document.getElementById('programSchedule').value,
+                enrollment: document.getElementById('programEnrollment').value,
+                tuition: document.getElementById('programTuition').value,
+                certificate: document.getElementById('programCertificate').value,
+                note: document.getElementById('programNote').value,
+                icon: 'fa-book'
+            };
+            
+            if (programId) {
+                const index = programs[category].findIndex(p => p.id == programId);
+                if (index !== -1) {
+                    programs[category][index] = { ...programs[category][index], ...programData };
+                    showNotification('Programa actualizado exitosamente');
+                }
+            } else {
+                const newProgram = {
+                    id: Date.now(),
+                    ...programData
+                };
+                programs[category].push(newProgram);
+                showNotification('Programa registrado exitosamente');
+            }
+            
+            localStorage.setItem('encip_programs', JSON.stringify(programs));
+            closeModal('programModal');
+            loadPrograms();
+            updateReports();
+        }
+
+        function editProgram(category, id) {
+            const program = programs[category].find(p => p.id === id);
+            if (program) {
+                document.getElementById('programId').value = program.id;
+                document.getElementById('programCategory').value = category;
+                document.getElementById('programCategorySelect').value = category;
+                document.getElementById('programName').value = program.name;
+                document.getElementById('programDuration').value = program.duration || '';
+                document.getElementById('programSchedule').value = program.schedule || '';
+                document.getElementById('programEnrollment').value = program.enrollment || '';
+                document.getElementById('programTuition').value = program.tuition || '';
+                document.getElementById('programCertificate').value = program.certificate || '';
+                document.getElementById('programNote').value = program.note || '';
+                
+                document.getElementById('programModalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Programa';
+                document.getElementById('programModal').classList.add('active');
+            }
+        }
+
+        function deleteProgram(category, id) {
+            if (confirm('¿Estás seguro de eliminar este programa?')) {
+                programs[category] = programs[category].filter(p => p.id !== id);
+                localStorage.setItem('encip_programs', JSON.stringify(programs));
+                loadPrograms();
+                updateReports();
+                showNotification('Programa eliminado exitosamente');
+            }
+        }
+
+        // Populate Selects
+        function populateSelects() {
+            const enrollmentSelect = document.getElementById('enrollmentStudent');
+            const paymentSelect = document.getElementById('paymentStudent');
+            const programSelect = document.getElementById('enrollmentProgram');
+            
+            const studentOptions = students.map(s => `<option value="${s.id}">${s.nombre} - ${s.programa || 'Sin programa'}</option>`).join('');
+            if (enrollmentSelect) enrollmentSelect.innerHTML = '<option value="">Seleccionar estudiante</option>' + studentOptions;
+            if (paymentSelect) paymentSelect.innerHTML = '<option value="">Seleccionar estudiante</option>' + studentOptions;
+            
+            let programOptions = '';
+            Object.keys(programs).forEach(category => {
+                programs[category].forEach(p => {
+                    programOptions += `<option value="${p.name}" data-schedule="${encodeURIComponent(p.schedule || '')}">${p.name}</option>`;
+                });
+            });
+            if (programSelect) programSelect.innerHTML = '<option value="">Seleccionar programa</option>' + programOptions;
+        }
+
+        // Update Enrollment Schedules based on Program
+        function updateEnrollmentSchedules() {
+            const programSelect = document.getElementById('enrollmentProgram');
+            const scheduleSelect = document.getElementById('enrollmentHorario');
+            
+            if (programSelect.value) {
+                const selectedOption = programSelect.options[programSelect.selectedIndex];
+                const schedule = decodeURIComponent(selectedOption.getAttribute('data-schedule') || '');
+                
+                if (schedule) {
+                    const schedules = schedule.split('\n');
+                    scheduleSelect.innerHTML = '<option value="">Seleccionar horario</option>' + 
+                        schedules.map(s => `<option value="${s}">${s}</option>`).join('');
+                } else {
+                    scheduleSelect.innerHTML = '<option value="">Sin horarios disponibles</option>';
+                }
+            } else {
+                scheduleSelect.innerHTML = '<option value="">Seleccione un programa primero</option>';
+            }
+        }
+
+        // Save Prospect
+        function saveProspect(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const prospectId = formData.get('id');
+            
+            const prospectData = {
+                fecha: formData.get('fecha'),
+                medio: formData.get('medio'),
+                nombre: formData.get('nombre'),
+                telefono: formData.get('telefono'),
+                email: formData.get('email'),
+                nivelAcademico: formData.get('nivelAcademico'),
+                estado: formData.get('estado'),
+                notas: formData.get('notas')
+            };
+            
+            if (prospectId) {
+                const index = prospects.findIndex(p => p.id == prospectId);
+                prospects[index] = { ...prospects[index], ...prospectData };
+                showNotification('Prospecto actualizado exitosamente');
+            } else {
+                const newProspect = {
+                    id: Date.now(),
+                    ...prospectData
+                };
+                prospects.push(newProspect);
+                showNotification('Prospecto registrado exitosamente');
+            }
+            
+            localStorage.setItem('encip_prospects', JSON.stringify(prospects));
+            
+            closeModal('prospectModal');
+            event.target.reset();
+            renderProspectsTable();
+            updateProspectStats();
+        }
+
+        // Edit Prospect
+        function editProspect(id) {
+            const prospect = prospects.find(p => p.id === id);
+            if (prospect) {
+                document.getElementById('prospectId').value = prospect.id;
+                document.getElementById('prospectFecha').value = prospect.fecha;
+                document.getElementById('prospectMedio').value = prospect.medio;
+                document.getElementById('prospectNombre').value = prospect.nombre;
+                document.getElementById('prospectTelefono').value = prospect.telefono;
+                document.getElementById('prospectEmail').value = prospect.email || '';
+                document.getElementById('prospectNivel').value = prospect.nivelAcademico;
+                document.getElementById('prospectEstado').value = prospect.estado;
+                document.getElementById('prospectNotas').value = prospect.notas || '';
+                
+                document.getElementById('prospectModalTitle').innerHTML = '<i class="fas fa-user-edit"></i> Editar Prospecto';
+                document.getElementById('prospectModal').classList.add('active');
+            }
+        }
+
+        // Delete Prospect
+        function deleteProspect(id) {
+            if (confirm('¿Estás seguro de eliminar este prospecto?')) {
+                prospects = prospects.filter(p => p.id !== id);
+                localStorage.setItem('encip_prospects', JSON.stringify(prospects));
+                renderProspectsTable();
+                updateProspectStats();
+                showNotification('Prospecto eliminado exitosamente');
+            }
+        }
+
+        // Convert Prospect to Student - KEY FUNCTION FOR INTEGRATION
+        function convertProspectToStudent(prospectId) {
+            const prospect = prospects.find(p => p.id === prospectId);
+            if (prospect) {
+                // Auto-populate student form with prospect data
+                document.getElementById('prospectIdRef').value = prospect.id;
+                document.getElementById('studentNombre').value = prospect.nombre;
+                document.getElementById('studentTelefono').value = prospect.telefono;
+                document.getElementById('studentEmail').value = prospect.email || '';
+                document.getElementById('studentPrograma').value = prospect.nivelAcademico;
+                document.getElementById('studentNotas').value = `Convertido de prospecto (ID: ${prospect.id}). Medio: ${prospect.medio}. Notas originales: ${prospect.notas || ''}`;
+                document.getElementById('studentEstado').value = 'Activo';
+                
+                // Update prospect status
+                const prospectIndex = prospects.findIndex(p => p.id === prospectId);
+                prospects[prospectIndex].estado = 'Inscrito';
+                localStorage.setItem('encip_prospects', JSON.stringify(prospects));
+                
+                // Close prospect modal if open and open student modal
+                closeModal('prospectModal');
+                
+                document.getElementById('studentId').value = '';
+                document.getElementById('studentModalTitle').innerHTML = '<i class="fas fa-user-check"></i> Convertir Prospecto a Estudiante';
+                document.getElementById('studentModal').classList.add('active');
+                
+                showNotification('Datos del prospecto cargados. Complete la información faltante y guarde.');
+            }
+        }
+
+        // Save Student
+        function saveStudent(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const studentId = formData.get('id');
+            const prospectIdRef = formData.get('prospectId');
+            
+            const studentData = {
+                matricula: studentId ? students.find(s => s.id == studentId).matricula : 'ENCIP' + String(students.length + 1).padStart(5, '0'),
+                nombre: formData.get('nombre'),
+                edad: formData.get('edad'),
+                telefono: formData.get('telefono'),
+                telefonoTutor: formData.get('telefonoTutor'),
+                email: formData.get('email'),
+                programa: formData.get('programa'),
+                direccion: formData.get('direccion'),
+                fechaNacimiento: formData.get('fechaNacimiento'),
+                tutor: formData.get('tutor'),
+                estado: formData.get('estado'),
+                notas: formData.get('notas'),
+                prospectId: prospectIdRef || null,
+                fechaRegistro: studentId ? students.find(s => s.id == studentId).fechaRegistro : new Date().toISOString()
+            };
+            
+            if (studentId) {
+                const index = students.findIndex(s => s.id == studentId);
+                students[index] = { ...students[index], ...studentData };
+                showNotification('Estudiante actualizado exitosamente');
+            } else {
+                const newStudent = {
+                    id: Date.now(),
+                    ...studentData
+                };
+                students.push(newStudent);
+                showNotification('Estudiante registrado exitosamente');
+            }
+            
+            localStorage.setItem('encip_students', JSON.stringify(students));
+            
+            closeModal('studentModal');
+            event.target.reset();
+            renderAllTables();
+            updateDashboard();
+            updateProspectStats();
+        }
+
+        // Edit Student
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (student) {
+                document.getElementById('studentId').value = student.id;
+                document.getElementById('prospectIdRef').value = student.prospectId || '';
+                document.getElementById('studentNombre').value = student.nombre;
+                document.getElementById('studentEdad').value = student.edad;
+                document.getElementById('studentTelefono').value = student.telefono;
+                document.getElementById('studentTelefonoTutor').value = student.telefonoTutor || '';
+                document.getElementById('studentEmail').value = student.email || '';
+                document.getElementById('studentPrograma').value = student.programa || '';
+                document.getElementById('studentDireccion').value = student.direccion;
+                document.getElementById('studentFechaNacimiento').value = student.fechaNacimiento;
+                document.getElementById('studentTutor').value = student.tutor || '';
+                document.getElementById('studentEstado').value = student.estado || 'Activo';
+                document.getElementById('studentNotas').value = student.notas || '';
+                
+                document.getElementById('studentModalTitle').innerHTML = '<i class="fas fa-user-edit"></i> Editar Estudiante';
+                document.getElementById('studentModal').classList.add('active');
+            }
+        }
+
+        // View Student
+        function viewStudent(id) {
+            const student = students.find(s => s.id === id);
+            const enrollment = enrollments.find(e => e.studentId === id);
+            const prospect = student.prospectId ? prospects.find(p => p.id == student.prospectId) : null;
+            
+            if (student) {
+                let prospectInfo = '';
+                if (prospect) {
+                    prospectInfo = `
+                    <div class="view-section">
+                        <h4><i class="fas fa-link"></i> Información del Prospecto Original</h4>
+                        <div class="view-grid">
+                            <div class="view-item">
+                                <div class="view-label">ID Prospecto:</div>
+                                <div class="view-value"><span class="prospect-link-badge"><i class="fas fa-link"></i> #${prospect.id}</span></div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Fecha Contacto:</div>
+                                <div class="view-value">${new Date(prospect.fecha).toLocaleDateString()}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Medio:</div>
+                                <div class="view-value">${prospect.medio}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Nivel de Interés:</div>
+                                <div class="view-value">${prospect.nivelAcademico}</div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }
+                
+                const content = `
+                    <div class="view-section">
+                        <h4><i class="fas fa-user"></i> Información Personal</h4>
+                        <div class="view-grid">
+                            <div class="view-item">
+                                <div class="view-label">Matrícula:</div>
+                                <div class="view-value">${student.matricula}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Nombre:</div>
+                                <div class="view-value">${student.nombre}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Edad:</div>
+                                <div class="view-value">${student.edad} años</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Teléfono:</div>
+                                <div class="view-value">${student.telefono}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Teléfono del Tutor:</div>
+                                <div class="view-value">${student.telefonoTutor || 'No registrado'}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Email:</div>
+                                <div class="view-value">${student.email || 'No registrado'}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Programa:</div>
+                                <div class="view-value">${student.programa || 'Sin programa'}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Estado:</div>
+                                <div class="view-value"><span class="badge badge-${student.estado === 'Activo' ? 'success' : 'warning'}">${student.estado}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    ${prospectInfo}
+                    ${student.notas ? `
+                    <div class="view-section">
+                        <h4><i class="fas fa-sticky-note"></i> Notas</h4>
+                        <div class="view-value">${student.notas}</div>
+                    </div>
+                    ` : ''}
+                    ${enrollment ? `
+                    <div class="view-section">
+                        <h4><i class="fas fa-graduation-cap"></i> Información de Inscripción</h4>
+                        <div class="view-grid">
+                            <div class="view-item">
+                                <div class="view-label">Folio:</div>
+                                <div class="view-value">${enrollment.folio}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Fecha:</div>
+                                <div class="view-value">${new Date(enrollment.fecha).toLocaleDateString()}</div>
+                            </div>
+                            <div class="view-item">
+                                <div class="view-label">Estado:</div>
+                                <div class="view-value"><span class="badge badge-${enrollment.estado === 'Completado' ? 'success' : 'warning'}">${enrollment.estado}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                `;
+                
+                document.getElementById('viewStudentContent').innerHTML = content;
+                openModal('viewStudentModal');
+            }
+        }
+
+        // Delete Student
+        function deleteStudent(id) {
+            if (confirm('¿Estás seguro de eliminar este estudiante?')) {
+                students = students.filter(s => s.id !== id);
+                enrollments = enrollments.filter(e => e.studentId !== id);
+                payments = payments.filter(p => p.studentId !== id);
+                
+                localStorage.setItem('encip_students', JSON.stringify(students));
+                localStorage.setItem('encip_enrollments', JSON.stringify(enrollments));
+                localStorage.setItem('encip_payments', JSON.stringify(payments));
+                
+                renderAllTables();
+                updateDashboard();
+                showNotification('Estudiante eliminado exitosamente');
+            }
+        }
+
+        // Save Enrollment
+        function saveEnrollment(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const enrollmentId = formData.get('id');
+            
+            const student = students.find(s => s.id == formData.get('studentId'));
+            
+            const enrollmentData = {
+                folio: enrollmentId ? enrollments.find(e => e.id == enrollmentId).folio : 'INS' + String(enrollments.length + 1).padStart(6, '0'),
+                studentId: formData.get('studentId'),
+                studentName: student ? student.nombre : '',
+                program: formData.get('program'),
+                horario: formData.get('horario'),
+                estado: formData.get('estado'),
+                fecha: enrollmentId ? enrollments.find(e => e.id == enrollmentId).fecha : new Date().toISOString()
+            };
+            
+            if (enrollmentId) {
+                const index = enrollments.findIndex(e => e.id == enrollmentId);
+                enrollments[index] = { ...enrollments[index], ...enrollmentData };
+                showNotification('Inscripción actualizada exitosamente');
+            } else {
+                const newEnrollment = {
+                    id: Date.now(),
+                    ...enrollmentData
+                };
+                enrollments.push(newEnrollment);
+                showNotification('Inscripción registrada exitosamente');
+            }
+            
+            localStorage.setItem('encip_enrollments', JSON.stringify(enrollments));
+            
+            closeModal('enrollmentModal');
+            event.target.reset();
+            renderAllTables();
+            updateDashboard();
+        }
+
+        // Edit Enrollment
+        function editEnrollment(id) {
+            const enrollment = enrollments.find(e => e.id === id);
+            if (enrollment) {
+                document.getElementById('enrollmentId').value = enrollment.id;
+                document.getElementById('enrollmentStudent').value = enrollment.studentId;
+                document.getElementById('enrollmentProgram').value = enrollment.program;
+                document.getElementById('enrollmentHorario').value = enrollment.horario;
+                document.getElementById('enrollmentEstado').value = enrollment.estado;
+                
+                updateEnrollmentSchedules();
+                document.getElementById('enrollmentModalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Inscripción';
+                document.getElementById('enrollmentModal').classList.add('active');
+            }
+        }
+
+        // Delete Enrollment
+        function deleteEnrollment(id) {
+            if (confirm('¿Estás seguro de eliminar esta inscripción?')) {
+                enrollments = enrollments.filter(e => e.id !== id);
+                localStorage.setItem('encip_enrollments', JSON.stringify(enrollments));
+                renderAllTables();
+                updateDashboard();
+                showNotification('Inscripción eliminada exitosamente');
+            }
+        }
+
+        // Save Payment
+        function savePayment(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const paymentId = formData.get('id');
+            
+            const student = students.find(s => s.id == formData.get('studentId'));
+            
+            const paymentData = {
+                folio: paymentId ? payments.find(p => p.id == paymentId).folio : 'PAY' + String(payments.length + 1).padStart(6, '0'),
+                studentId: formData.get('studentId'),
+                studentName: student ? student.nombre : '',
+                concepto: formData.get('concepto'),
+                monto: parseFloat(formData.get('monto')),
+                metodo: formData.get('metodo'),
+                fecha: formData.get('fecha'),
+                estado: formData.get('estado')
+            };
+            
+            if (paymentId) {
+                const index = payments.findIndex(p => p.id == paymentId);
+                payments[index] = { ...payments[index], ...paymentData };
+                showNotification('Pago actualizado exitosamente');
+            } else {
+                const newPayment = {
+                    id: Date.now(),
+                    ...paymentData
+                };
+                payments.push(newPayment);
+                showNotification('Pago registrado exitosamente');
+            }
+            
+            localStorage.setItem('encip_payments', JSON.stringify(payments));
+            
+            closeModal('paymentModal');
+            event.target.reset();
+            renderAllTables();
+            updateDashboard();
+        }
+
+        // Edit Payment
+        function editPayment(id) {
+            const payment = payments.find(p => p.id === id);
+            if (payment) {
+                document.getElementById('paymentId').value = payment.id;
+                document.getElementById('paymentStudent').value = payment.studentId;
+                document.getElementById('paymentConcepto').value = payment.concepto;
+                document.getElementById('paymentMonto').value = payment.monto;
+                document.getElementById('paymentMetodo').value = payment.metodo;
+                document.getElementById('paymentFecha').value = payment.fecha;
+                document.getElementById('paymentEstado').value = payment.estado;
+                
+                document.getElementById('paymentModalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Pago';
+                document.getElementById('paymentModal').classList.add('active');
+            }
+        }
+
+        // Delete Payment
+        function deletePayment(id) {
+            if (confirm('¿Estás seguro de eliminar este pago?')) {
+                payments = payments.filter(p => p.id !== id);
+                localStorage.setItem('encip_payments', JSON.stringify(payments));
+                renderAllTables();
+                updateDashboard();
+                showNotification('Pago eliminado exitosamente');
+            }
+        }
+
+        // Render Tables
+        function renderAllTables() {
+            renderStudentsTable();
+            renderEnrollmentTable();
+            renderPaymentsTable();
+            renderRecentStudents();
+            renderProspectsTable();
+        }
+
+        function renderProspectsTable() {
+            const tbody = document.getElementById('prospects-table');
+            if (!tbody) return;
+            
+            if (prospects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay prospectos registrados</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = prospects.map(p => `
+                <tr>
+                    <td>${new Date(p.fecha).toLocaleDateString()}</td>
+                    <td>${p.nombre}</td>
+                    <td>${p.telefono}</td>
+                    <td>${p.medio}</td>
+                    <td>${p.nivelAcademico}</td>
+                    <td>${p.notas || '-'}</td>
+                    <td><span class="badge badge-${p.estado === 'Inscrito' ? 'success' : p.estado === 'No interesado' ? 'danger' : 'warning'}">${p.estado}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            ${p.estado !== 'Inscrito' ? `<button class="btn btn-success btn-sm" onclick="convertProspectToStudent(${p.id})" title="Convertir a Estudiante"><i class="fas fa-user-check"></i></button>` : '<span class="badge badge-success">Convertido</span>'}
+                            <button class="btn btn-primary btn-sm" onclick="editProspect(${p.id})" title="Editar"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProspect(${p.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderStudentsTable() {
+            const tbody = document.getElementById('students-table');
+            if (!tbody) return;
+            
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay estudiantes registrados</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = students.map(s => {
+                const enrollment = enrollments.find(e => e.studentId === s.id);
+                const prospectInfo = s.prospectId ? '<span class="prospect-link-badge" title="Viene de Prospecto"><i class="fas fa-link"></i></span>' : '-';
+                return `
+                    <tr>
+                        <td>${s.matricula}</td>
+                        <td>${s.nombre}</td>
+                        <td>${s.telefono}</td>
+                        <td>${s.programa || 'Sin programa'}</td>
+                        <td>${prospectInfo}</td>
+                        <td>${new Date(s.fechaRegistro).toLocaleDateString()}</td>
+                        <td><span class="badge badge-${s.estado === 'Activo' ? 'success' : s.estado === 'Inactivo' ? 'danger' : 'warning'}">${s.estado}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-info btn-sm" onclick="viewStudent(${s.id})" title="Ver">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-primary btn-sm" onclick="editStudent(${s.id})" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteStudent(${s.id})" title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderEnrollmentTable() {
+            const tbody = document.getElementById('enrollment-table');
+            if (!tbody) return;
+            
+            if (enrollments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay inscripciones registradas</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = enrollments.map(e => `
+                <tr>
+                    <td>${e.folio}</td>
+                    <td>${e.studentName}</td>
+                    <td>${e.program}</td>
+                    <td>${e.horario || 'N/A'}</td>
+                    <td>${new Date(e.fecha).toLocaleDateString()}</td>
+                    <td><span class="badge badge-${e.estado === 'Completado' ? 'success' : e.estado === 'Cancelado' ? 'danger' : 'warning'}">${e.estado}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editEnrollment(${e.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteEnrollment(${e.id})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPaymentsTable() {
+            const tbody = document.getElementById('payments-table');
+            if (!tbody) return;
+            
+            if (payments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay pagos registrados</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = payments.map(p => `
+                <tr>
+                    <td>${p.folio}</td>
+                    <td>${p.studentName}</td>
+                    <td>${p.concepto}</td>
+                    <td>$${p.monto.toFixed(2)}</td>
+                    <td>${new Date(p.fecha).toLocaleDateString()}</td>
+                    <td>${p.metodo}</td>
+                    <td><span class="badge badge-${p.estado === 'Completado' ? 'success' : p.estado === 'Cancelado' ? 'danger' : 'warning'}">${p.estado}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editPayment(${p.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deletePayment(${p.id})" title="Eliminar">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderRecentStudents() {
+            const tbody = document.getElementById('recent-students-table');
+            if (!tbody) return;
+            
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay estudiantes registrados</td></tr>';
+                return;
+            }
+            
+            const recent = students.slice(-5).reverse();
+            tbody.innerHTML = recent.map(s => {
+                const enrollment = enrollments.find(e => e.studentId === s.id);
+                return `
+                    <tr>
+                        <td>${s.nombre}</td>
+                        <td>${s.programa || enrollment ? enrollment.program : 'Sin inscripción'}</td>
+                        <td>${new Date(s.fechaRegistro).toLocaleDateString()}</td>
+                        <td><span class="badge badge-${s.estado === 'Activo' ? 'success' : 'warning'}">${s.estado}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('total-students').textContent = students.length;
+            document.getElementById('active-students').textContent = students.filter(s => s.estado === 'Activo').length;
+            document.getElementById('pending-prospects').textContent = prospects.filter(p => p.estado !== 'Inscrito' && p.estado !== 'No interesado').length;
+            
+            const monthlyRevenue = payments
+                .filter(p => {
+                    const paymentDate = new Date(p.fecha);
+                    const now = new Date();
+                    return paymentDate.getMonth() === now.getMonth() && paymentDate.getFullYear() === now.getFullYear();
+                })
+                .reduce((sum, p) => sum + p.monto, 0);
+            
+            document.getElementById('monthly-revenue').textContent = monthlyRevenue.toFixed(0);
+        }
+
+        // Update Prospect Stats
+        function updateProspectStats() {
+            document.getElementById('total-prospects').textContent = prospects.length;
+            document.getElementById('converted-prospects').textContent = prospects.filter(p => p.estado === 'Inscrito').length;
+            document.getElementById('pending-prospects-stat').textContent = prospects.filter(p => p.estado !== 'Inscrito' && p.estado !== 'No interesado').length;
+        }
+
+        // Update Reports
+        function updateReports() {
+            const totalPrograms = Object.values(programs).flat().length;
+            document.getElementById('report-total-programs').textContent = totalPrograms;
+            
+            const enrollmentRate = students.length > 0 ? ((enrollments.length / students.length) * 100).toFixed(0) : 0;
+            document.getElementById('report-enrollment-rate').textContent = enrollmentRate + '%';
+            
+            const conversionRate = prospects.length > 0 ? ((prospects.filter(p => p.estado === 'Inscrito').length / prospects.length) * 100).toFixed(0) : 0;
+            document.getElementById('report-conversion-rate').textContent = conversionRate + '%';
+            
+            const totalCollected = payments.reduce((sum, p) => sum + p.monto, 0);
+            document.getElementById('total-collected').textContent = totalCollected.toFixed(2);
+            document.getElementById('pending-amount').textContent = '0.00';
+        }
+
+        // Search
+        function searchProspects() {
+            const searchTerm = document.getElementById('prospect-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#prospects-table tr');
+            
+            rows.forEach((row, index) => {
+                if (index === 0) return;
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        function searchStudents() {
+            const searchTerm = document.getElementById('student-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#students-table tr');
+            
+            rows.forEach((row, index) => {
+                if (index === 0) return;
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        // Generate Report
+        function generateReport(type) {
+            let data = [];
+            let filename = '';
+            
+            switch(type) {
+                case 'students':
+                    data = students;
+                    filename = 'reporte_estudiantes.csv';
+                    break;
+                case 'payments':
+                    data = payments;
+                    filename = 'reporte_pagos.csv';
+                    break;
+                case 'enrollment':
+                    data = enrollments;
+                    filename = 'reporte_inscripciones.csv';
+                    break;
+                case 'prospects':
+                    data = prospects;
+                    filename = 'reporte_prospectos.csv';
+                    break;
+            }
+            
+            if (data.length === 0) {
+                showNotification('No hay datos para generar el reporte');
+                return;
+            }
+            
+            const headers = Object.keys(data[0]);
+            const csvContent = [
+                headers.join(','),
+                ...data.map(row => headers.map(h => `"${row[h]}"`).join(','))
+            ].join('\n');
+            
+            const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            
+            showNotification('Reporte generado exitosamente');
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notification-message').textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
